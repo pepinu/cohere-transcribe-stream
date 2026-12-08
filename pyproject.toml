@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctstream"
+version = "0.1.0"
+description = "Real-time streaming speech recognition with Cohere Transcribe 2 nano, on CUDA and Apple silicon (unofficial)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "ATTRIBUTION.md"]
+requires-python = ">=3.11"
+keywords = ["speech recognition", "asr", "streaming", "real-time", "transcription", "mlx", "cuda"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy",
+    "soundfile",
+    "torch>=2.4",
+    "torchaudio>=2.4",  # forced alignment of word times, needed to trim the window
+    "transformers>=5.27,<6",  # imports the cohere_asr_v2 modules directly
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.25; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+mic = ["sounddevice"]
+eval = ["jiwer", "whisper-normalizer", "pyarrow", "librosa"]
+dev = ["ctstream[eval]", "pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/pepinu/cohere-transcribe-stream"
+Issues = "https://github.com/pepinu/cohere-transcribe-stream/issues"
+
+[project.scripts]
+ctstream-mic = "ctstream.mic:main"
+
+[tool.setuptools]
+packages = ["ctstream"]
+
+[tool.setuptools.package-data]
+ctstream = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E702", "E731", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]  # sys.path set up before importing ctstream from a checkout

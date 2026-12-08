@@ -1,0 +1,12 @@
+/data
+/runs/**/*.log
+/runs/align_*.json
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv
+.coverage

@@ -1,0 +1,5 @@
+ctstream
+Copyright 2026 pepinu
+
+This product runs the CohereLabs/cohere-transcribe-2.0-nano model weights by Cohere Labs (Apache License 2.0),
+downloaded from the Hugging Face Hub at run time; the weights are not redistributed here. See ATTRIBUTION.md.
